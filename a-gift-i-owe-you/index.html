@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A Gift I Owe You — a little pixel-art Christmas surprise.">
+    <meta name="theme-color" content="#07131a">
+    <title>A Gift I Owe You</title>
+    <link rel="icon" href="./assets/sprites/favicon.svg" type="image/svg+xml">
+    <link
+      rel="preload"
+      href="./assets/fonts/pixelify-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link
+      rel="preload"
+      href="./assets/fonts/silkscreen-bold-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    >
+    <link rel="stylesheet" href="./styles.css?v=12">
+    <script type="module" src="./main.js?v=11"></script>
+  </head>
+  <body>
+    <main id="app" class="app" data-screen="opening">
+      <canvas
+        id="scene"
+        class="scene"
+        width="480"
+        height="270"
+        role="img"
+        aria-label="A quiet snowy night. A small log cabin with glowing windows and a smoking chimney sits among snow-covered pines. A snowman and a warm lantern stand beside the path."
+      >
+        A quiet snowy night outside a small wooden cabin.
+      </canvas>
+
+      <div id="ui" class="ui">
+        <header class="opening-copy">
+          <p class="opening-kicker">A little Christmas surprise</p>
+          <h1 id="game-title" class="opening-title">A Gift I Owe You</h1>
+          <p class="opening-tagline">
+            A little something I wanted you to have this Christmas.
+          </p>
+        </header>
+
+        <div class="opening-menu" role="group" aria-label="Main menu">
+          <button
+            id="start-button"
+            class="pixel-button pixel-button--start"
+            type="button"
+            data-action="start"
+          >
+            <span class="pixel-caret" aria-hidden="true"></span>
+            <span>Start</span>
+          </button>
+          <p class="opening-hint">
+            <span class="hint-pointer">Click Start or press Enter</span>
+            <span class="hint-touch">Tap Start to begin</span>
+          </p>
+        </div>
+
+        <section
+          id="verify-screen"
+          class="dialog-panel verify-panel"
+          aria-labelledby="verify-title"
+        >
+          <p class="section-kicker">The doorstep</p>
+          <h2 id="verify-title" class="panel-title">Who&rsquo;s at the door?</h2>
+          <p id="verify-help" class="panel-copy">
+            Tell me your name, and I&rsquo;ll check the guest list.
+          </p>
+
+          <form id="verify-form" class="verify-form" novalidate>
+            <label class="field-label" for="visitor-name">Your name</label>
+            <input
+              id="visitor-name"
+              class="pixel-input"
+              name="visitorName"
+              type="text"
+              maxlength="60"
+              autocomplete="off"
+              autocapitalize="words"
+              spellcheck="false"
+              placeholder="First name or nickname"
+              aria-describedby="verify-help name-error"
+              required
+            >
+            <p id="name-error" class="form-error" role="alert" hidden></p>
+            <button
+              id="verify-submit"
+              class="pixel-button"
+              type="submit"
+            >
+              Knock on the door
+            </button>
+          </form>
+
+          <button id="verify-back" class="quiet-button" type="button">
+            Back to the snow
+          </button>
+        </section>
+
+        <section
+          id="loading-screen"
+          class="dialog-panel loading-panel"
+          aria-labelledby="loading-title"
+          tabindex="-1"
+        >
+          <p id="loading-greeting" class="section-kicker loading-greeting"></p>
+          <h2 id="loading-title" class="panel-title loading-title">
+            Preparing your Christmas surprise...
+          </h2>
+          <p class="panel-copy loading-copy">
+            The fire is lit and the snow is falling.
+          </p>
+
+          <div
+            id="loading-bar"
+            class="loading-bar"
+            role="progressbar"
+            aria-labelledby="loading-title"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span id="loading-fill" class="loading-bar__fill"></span>
+          </div>
+
+        </section>
+
+        <section
+          id="letter-screen"
+          class="dialog-panel letter-panel"
+          aria-labelledby="letter-title"
+          tabindex="-1"
+        >
+          <p id="letter-kicker" class="section-kicker letter-kicker"></p>
+          <h2 id="letter-title" class="panel-title letter-title"></h2>
+          <div class="letter-paper">
+            <p id="letter-greeting" class="letter-greeting"></p>
+            <div id="letter-paragraphs" class="letter-paragraphs"></div>
+            <p id="letter-signoff" class="letter-signoff"></p>
+            <p id="letter-signer" class="letter-signer"></p>
+            <p id="letter-ps" class="letter-ps"></p>
+          </div>
+          <button id="letter-close" class="pixel-button letter-close" type="button">
+            Back to the cabin
+          </button>
+        </section>
+
+        <section
+          id="cabin-hud"
+          class="cabin-hud"
+          aria-labelledby="cabin-welcome"
+          tabindex="-1"
+        >
+          <div class="cabin-hud__plate">
+            <p class="cabin-hud__kicker">The cabin</p>
+            <p id="cabin-welcome" class="cabin-hud__welcome"></p>
+          </div>
+          <p class="cabin-hud__hint">
+            <span class="hint-pointer">Walk: arrow keys or WASD. The tree is on the right rug.</span>
+            <span class="hint-touch">Use the pad to walk to the tree on the right rug.</span>
+          </p>
+
+          <p id="cabin-prompt" class="cabin-prompt" role="status" hidden></p>
+
+          <div
+            id="gift-tray"
+            class="gift-tray"
+            role="group"
+            aria-label="Gifts under the tree"
+            hidden
+          >
+            <button
+              class="gift-button"
+              type="button"
+              data-gift="gift-1"
+              aria-label="Red gift"
+              aria-pressed="false"
+            >
+              <span class="gift-button__swatch gift-button__swatch--red" aria-hidden="true"></span>
+              <span class="gift-button__label">Red</span>
+            </button>
+            <button
+              class="gift-button"
+              type="button"
+              data-gift="gift-2"
+              aria-label="Cream gift"
+              aria-pressed="false"
+            >
+              <span class="gift-button__swatch gift-button__swatch--cream" aria-hidden="true"></span>
+              <span class="gift-button__label">Cream</span>
+            </button>
+            <button
+              class="gift-button"
+              type="button"
+              data-gift="gift-3"
+              aria-label="Green gift"
+              aria-pressed="false"
+            >
+              <span class="gift-button__swatch gift-button__swatch--green" aria-hidden="true"></span>
+              <span class="gift-button__label">Green</span>
+            </button>
+          </div>
+
+          <div class="cabin-dpad" role="group" aria-label="Walk around the cabin">
+            <button
+              id="walk-up"
+              class="dpad-button dpad-button--up"
+              type="button"
+              data-walk="up"
+              aria-label="Walk up"
+            >
+              <span class="dpad__arrow dpad__arrow--up" aria-hidden="true"></span>
+            </button>
+            <button
+              id="walk-left"
+              class="dpad-button dpad-button--left"
+              type="button"
+              data-walk="left"
+              aria-label="Walk left"
+            >
+              <span class="dpad__arrow dpad__arrow--left" aria-hidden="true"></span>
+            </button>
+            <button
+              id="walk-right"
+              class="dpad-button dpad-button--right"
+              type="button"
+              data-walk="right"
+              aria-label="Walk right"
+            >
+              <span class="dpad__arrow dpad__arrow--right" aria-hidden="true"></span>
+            </button>
+            <button
+              id="walk-down"
+              class="dpad-button dpad-button--down"
+              type="button"
+              data-walk="down"
+              aria-label="Walk down"
+            >
+              <span class="dpad__arrow dpad__arrow--down" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <button
+            id="camera-toggle"
+            class="camera-toggle"
+            type="button"
+            aria-pressed="true"
+          >
+            <span class="camera-toggle__lamp" aria-hidden="true"></span>
+            <span class="camera-toggle__label">Whole room</span>
+          </button>
+        </section>
+
+        <button
+          id="sound-toggle"
+          class="sound-toggle"
+          type="button"
+          aria-pressed="false"
+        >
+          <span class="sound-toggle__lamp" aria-hidden="true"></span>
+          <span class="sound-toggle__label">Sound: off</span>
+        </button>
+      </div>
+
+      <noscript>
+        <p class="noscript-note">
+          This Christmas cabin needs JavaScript to open. Please turn it on and
+          reload the page.
+        </p>
+      </noscript>
+    </main>
+  </body>
+</html>
